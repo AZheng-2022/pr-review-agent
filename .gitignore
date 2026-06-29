@@ -25,6 +25,9 @@ data/benchmark_results.json
 *.png
 *.pdf
 
+# 个人文件
+简历参考.md
+
 # OS
 .DS_Store
 Thumbs.db
