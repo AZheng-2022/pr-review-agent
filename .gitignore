@@ -1,0 +1,30 @@
+# 环境变量（含 API Key）
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 运行时数据
+data/traces/
+data/reports/
+data/debug_*.txt
+data/review-target/
+data/benchmark_results.json
+
+# 大文件
+*.jpg
+*.png
+*.pdf
+
+# OS
+.DS_Store
+Thumbs.db
