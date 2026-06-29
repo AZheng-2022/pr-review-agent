@@ -1,0 +1,44 @@
+[tool.poetry]
+name = "pr-review-agent"
+version = "1.0.0"
+description = "多 Agent 协作 AI 代码审查系统 — 自动发现 Bug/安全漏洞/代码质量问题并创建 GitHub Issue"
+authors = ["AZheng-2022"]
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/AZheng-2022/pr-review-agent"
+keywords = ["agent", "code-review", "ai", "llm", "multi-agent", "deepseek", "claude"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+openai = "^1.0"                       # DeepSeek / OpenAI 兼容接口
+pydantic = "^2.0"                     # 数据模型与结构化输出
+streamlit = "^1.35"                   # Web 界面
+httpx = "^0.27"                       # GitHub API 客户端
+python-dotenv = "^1.0"                # 环境变量管理
+rich = "^13.7"                        # 终端美化输出
+
+# 可选依赖：切换为 Claude 时安装
+anthropic = { version = "^0.39", optional = true }
+
+[tool.poetry.extras]
+claude = ["anthropic"]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+
+
+[[tool.poetry.source]]
+name = "tsinghua"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+priority = "primary"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+pr-review = "main:main"
+review-run = "run_review:main"          # 待添加 main 函数
+
+[tool.poetry.plugins."poetry.application"]
+pr-review-agent = "pr_review_agent.main:main"
